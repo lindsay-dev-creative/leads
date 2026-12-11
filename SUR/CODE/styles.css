@@ -194,6 +194,20 @@ a:hover { color: var(--teal-700); }
 .hero h1 em { color: var(--gold-300); }
 .hero-sub { font-size: var(--step-1); color: var(--sand-200); margin-bottom: var(--space-m); }
 
+/* Hero animation (turned off by prefers-reduced-motion above) */
+@keyframes hero-zoom {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-img { animation: hero-zoom 14s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hero h1 { animation: hero-rise 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both; }
+.hero-sub { animation: hero-rise 1s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both; }
+.hero .btn-row { animation: hero-rise 1s cubic-bezier(0.22, 1, 0.36, 1) 0.7s both; }
+
 /* Quote */
 .quote { background: var(--sand-300); text-align: center; }
 .quote figure { margin: 0; }
