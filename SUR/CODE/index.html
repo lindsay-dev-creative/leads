@@ -46,58 +46,7 @@
         <img src="https://images.squarespace-cdn.com/content/v1/621e618fdecaaf78467d9e8f/9a9474f4-bfa3-4ead-b5c8-5146b6e9fef9/Metallic+Surya+Logo+black+text.png?format=500w" alt="Surya Medicine home" width="180" height="60">
       </a>
 
-      <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">
-        <span class="menu-toggle-bars" aria-hidden="true"></span>
-        <span class="menu-toggle-label">Menu</span>
-      </button>
-
-      <nav id="site-nav" class="site-nav" aria-label="Main">
-        <ul class="nav-list">
-          <li><a href="https://www.suryamedicine.com/" aria-current="page">Home</a></li>
-          <li class="has-sub">
-            <button class="sub-toggle" aria-expanded="false" aria-controls="sub-services">Services</button>
-            <ul id="sub-services" class="sub-menu">
-              <li><a href="https://www.suryamedicine.com/services-1">All Services</a></li>
-              <li><a href="https://www.suryamedicine.com/medical-aesthetics1">Medical Aesthetics</a></li>
-              <li><a href="https://www.suryamedicine.com/iv-micronutrient-therapy">IV Micronutrient Therapy</a></li>
-              <li><a href="https://www.suryamedicine.com/nutritional-counseling">Nutritional Counseling</a></li>
-              <li><a href="https://www.suryamedicine.com/sexual-health">Sexual Health</a></li>
-              <li><a href="https://www.suryamedicine.com/gastrointestinal-health">Gastrointestinal Health</a></li>
-              <li><a href="https://www.suryamedicine.com/bioidentical-hormone-replacement-therapy">Bioidentical Hormone Replacement Therapy</a></li>
-              <li><a href="https://www.suryamedicine.com/weight-loss-program">Weight Loss Program</a></li>
-              <li><a href="https://www.suryamedicine.com/genetic-testing">Genetic Testing</a></li>
-              <li><a href="https://www.suryamedicine.com/womens-wellness-exams">Women’s Wellness Exams</a></li>
-              <li><a href="https://www.suryamedicine.com/supplement-optimization">Supplement Optimization</a></li>
-            </ul>
-          </li>
-          <li class="has-sub">
-            <button class="sub-toggle" aria-expanded="false" aria-controls="sub-about">About</button>
-            <ul id="sub-about" class="sub-menu">
-              <li><a href="https://www.suryamedicine.com/about-surya">About Surya</a></li>
-              <li><a href="https://www.suryamedicine.com/our-team">Our Team</a></li>
-              <li><a href="https://www.suryamedicine.com/wellness-blog">Wellness Blog</a></li>
-            </ul>
-          </li>
-          <li><a href="https://www.suryamedicine.com/faqs">FAQ's</a></li>
-          <li><a href="https://www.suryamedicine.com/">Women's Wellness Retreat</a></li>
-          <li class="has-sub">
-            <button class="sub-toggle" aria-expanded="false" aria-controls="sub-patients">Patient Resources</button>
-            <ul id="sub-patients" class="sub-menu">
-              <li><a href="https://www.suryamedicine.com/patient-forms">Patient Forms</a></li>
-              <li><a href="https://www.suryamedicine.com/pui/identity/login">Patient Portal</a></li>
-            </ul>
-          </li>
-          <li class="has-sub">
-            <button class="sub-toggle" aria-expanded="false" aria-controls="sub-store">Online Store</button>
-            <ul id="sub-store" class="sub-menu">
-              <li><a href="https://us.fullscript.com/welcome/surya">FullScript Store</a></li>
-              <li><a href="https://prolonlife.com/suryamedicine">Prolon Store</a></li>
-              <li><a href="https://anandaprofessional.com/">Ananda Professional</a></li>
-            </ul>
-          </li>
-          <li><a href="https://www.suryamedicine.com/contact">Contact</a></li>
-        </ul>
-      </nav>
+      <p class="header-note">Homepage example for Surya Medicine</p>
     </div>
   </header>
 
@@ -391,41 +340,5 @@
     </div>
   </footer>
 
-  <script>
-    (function () {
-      var toggle = document.querySelector('.menu-toggle');
-      var nav = document.getElementById('site-nav');
-      toggle.addEventListener('click', function () {
-        var open = toggle.getAttribute('aria-expanded') === 'true';
-        toggle.setAttribute('aria-expanded', String(!open));
-        nav.classList.toggle('is-open', !open);
-        document.body.classList.toggle('nav-open', !open);
-      });
-
-      var subs = document.querySelectorAll('.sub-toggle');
-      function closeAll(except) {
-        subs.forEach(function (b) {
-          if (b !== except) b.setAttribute('aria-expanded', 'false');
-        });
-      }
-      subs.forEach(function (btn) {
-        btn.addEventListener('click', function (e) {
-          e.stopPropagation();
-          var open = btn.getAttribute('aria-expanded') === 'true';
-          closeAll(btn);
-          btn.setAttribute('aria-expanded', String(!open));
-        });
-      });
-      document.addEventListener('click', function (e) {
-        if (!e.target.closest('.has-sub')) closeAll();
-      });
-      document.addEventListener('keydown', function (e) {
-        if (e.key !== 'Escape') return;
-        var openBtn = document.querySelector('.sub-toggle[aria-expanded="true"]');
-        if (openBtn) { closeAll(); openBtn.focus(); return; }
-        if (nav.classList.contains('is-open')) { toggle.click(); toggle.focus(); }
-      });
-    })();
-  </script>
 </body>
 </html>
